@@ -9,9 +9,9 @@ export const FourfoldGospelSection: React.FC = () => {
   return (
     <section
       id="nuestra-fe"
-      data-nav-surface="white"
+      data-nav-surface="parchment"
       aria-labelledby="fourfold-heading"
-      className="border-t border-[#0A2540]/10 bg-white py-16 sm:py-24"
+      className="border-t border-[#0A2540]/10 bg-[#FAF7F2] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">

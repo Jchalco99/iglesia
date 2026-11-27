@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
@@ -102,8 +103,8 @@ interface DevelopedFilmPrintProps {
   parallaxRange: number;
   scrollYProgress: MotionValue<number>;
   stageRef: React.RefObject<HTMLDivElement | null>;
-  isFront: boolean;
-  onBringToFront: (id: string) => void;
+  getNextZ: () => number;
+  onSelect: (index: number) => void;
   reduce: boolean | null;
   wrapperClassName?: string;
 }
@@ -116,11 +117,15 @@ const DevelopedFilmPrint: React.FC<DevelopedFilmPrintProps> = ({
   parallaxRange,
   scrollYProgress,
   stageRef,
-  isFront,
-  onBringToFront,
+  getNextZ,
+  onSelect,
   reduce,
   wrapperClassName = '',
 }) => {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const pointerDownPosRef = useRef<{ x: number; y: number } | null>(null);
+  const didDragRef = useRef(false);
+
   const parallaxY = useTransform(
     scrollYProgress,
     [0, 1],
@@ -128,35 +133,71 @@ const DevelopedFilmPrint: React.FC<DevelopedFilmPrintProps> = ({
   );
   const entranceDelay = reduce ? 0 : Math.min(index * 0.05, 0.55);
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointerDownPosRef.current = { x: e.clientX, y: e.clientY };
+    didDragRef.current = false;
+    if (wrapperRef.current) {
+      wrapperRef.current.style.zIndex = String(getNextZ());
+    }
+  };
+
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const startPos = pointerDownPosRef.current;
+    const dx = startPos ? Math.abs(e.clientX - startPos.x) : 0;
+    const dy = startPos ? Math.abs(e.clientY - startPos.y) : 0;
+    if (didDragRef.current || dx > 6 || dy > 6) {
+      return;
+    }
+    onSelect(index);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect(index);
+    }
+  };
+
   return (
     <motion.div
+      ref={wrapperRef}
+      initial={{ opacity: 0, scale: reduce ? 1 : 0.88 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{
+        duration: reduce ? motionTokens.duration.instant : 0.45,
+        delay: entranceDelay,
+        ease: motionTokens.easing.smooth,
+      }}
       style={reduce || parallaxRange === 0 ? undefined : { y: parallaxY }}
-      className={`${isFront ? 'z-30' : 'z-10'} ${wrapperClassName}`}
+      className={`z-10 ${wrapperClassName}`}
     >
       <motion.div
+        role="button"
+        tabIndex={0}
+        aria-label={`Ampliar foto ${index + 1}: ${photo.alt}`}
         drag={!reduce}
         dragConstraints={stageRef}
-        dragElastic={0.16}
+        dragElastic={0.18}
         dragMomentum={true}
-        onPointerDown={() => onBringToFront(photo.id)}
-        onHoverStart={() => onBringToFront(photo.id)}
-        initial={{
-          opacity: 0,
-          scale: reduce ? 1 : 0.86,
-          y: reduce ? 0 : 22,
-          rotate: baseRotate,
+        dragTransition={{
+          power: 0.2,
+          timeConstant: 160,
+          bounceStiffness: 260,
+          bounceDamping: 22,
         }}
-        whileInView={{
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          rotate: baseRotate,
-          transition: {
-            ...springs.gentle,
-            delay: entranceDelay,
-          },
+        onPointerDown={handlePointerDown}
+        onDragStart={() => {
+          didDragRef.current = true;
         }}
-        viewport={{ once: true, amount: 0.12 }}
+        onDragEnd={() => {
+          window.requestAnimationFrame(() => {
+            didDragRef.current = false;
+          });
+        }}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
+        initial={{ rotate: baseRotate }}
         whileHover={
           reduce ? undefined : { scale: 1.05, rotate: baseRotate * 0.4 }
         }
@@ -170,8 +211,8 @@ const DevelopedFilmPrint: React.FC<DevelopedFilmPrintProps> = ({
               }
         }
         transition={springs.snappy}
-        className={`rounded-[4px] border border-[#0A2540]/12 bg-white p-1.5 shadow-[0_14px_32px_rgba(10,37,64,0.12)] select-none ${
-          reduce ? '' : 'cursor-grab active:cursor-grabbing'
+        className={`rounded-[4px] border border-[#0A2540]/12 bg-white p-1.5 shadow-[0_14px_32px_rgba(10,37,64,0.12)] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003B73] ${
+          reduce ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
         }`}
       >
         <div
@@ -192,7 +233,7 @@ const DevelopedFilmPrint: React.FC<DevelopedFilmPrintProps> = ({
               aria-hidden="true"
               initial={{ opacity: 0.72 }}
               whileInView={{ opacity: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{
                 duration: 0.85,
                 delay: entranceDelay + 0.08,
@@ -210,7 +251,11 @@ const DevelopedFilmPrint: React.FC<DevelopedFilmPrintProps> = ({
 export const ChurchStoryGallerySection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const [frontId, setFrontId] = useState<string | null>(null);
+  const topZRef = useRef(25);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const reduce = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -221,6 +266,64 @@ export const ChurchStoryGallerySection: React.FC = () => {
   const { title, description, photos } = CHURCH_DATA.storyGallery;
   const topMobilePhotos = photos.slice(0, 6);
   const bottomMobilePhotos = photos.slice(6, 12);
+
+  const getNextZ = useCallback(() => {
+    topZRef.current += 1;
+    return topZRef.current;
+  }, []);
+
+  const openPhoto = useCallback((index: number) => {
+    lastTriggerRef.current = document.activeElement as HTMLElement | null;
+    setSelectedIndex(index);
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setSelectedIndex(null);
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  }, []);
+
+  const showPrev = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev - 1 + photos.length) % photos.length,
+    );
+  }, [photos.length]);
+
+  const showNext = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev + 1) % photos.length,
+    );
+  }, [photos.length]);
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    window.requestAnimationFrame(() => {
+      dialogRef.current?.focus();
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeLightbox();
+      } else if (event.key === 'ArrowLeft') {
+        showPrev();
+      } else if (event.key === 'ArrowRight') {
+        showNext();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedIndex, closeLightbox, showPrev, showNext]);
+
+  const activePhoto = selectedIndex !== null ? photos[selectedIndex] : null;
 
   return (
     <section
@@ -246,8 +349,8 @@ export const ChurchStoryGallerySection: React.FC = () => {
               parallaxRange={0}
               scrollYProgress={scrollYProgress}
               stageRef={stageRef}
-              isFront={frontId === photo.id}
-              onBringToFront={setFrontId}
+              getNextZ={getNextZ}
+              onSelect={openPhoto}
               reduce={reduce}
               wrapperClassName="relative"
             />
@@ -283,8 +386,8 @@ export const ChurchStoryGallerySection: React.FC = () => {
                 parallaxRange={0}
                 scrollYProgress={scrollYProgress}
                 stageRef={stageRef}
-                isFront={frontId === photo.id}
-                onBringToFront={setFrontId}
+                getNextZ={getNextZ}
+                onSelect={openPhoto}
                 reduce={reduce}
                 wrapperClassName="relative"
               />
@@ -297,7 +400,7 @@ export const ChurchStoryGallerySection: React.FC = () => {
           const slot = DESKTOP_SLOTS[index];
           return (
             <DevelopedFilmPrint
-              key={photo.id}
+              key={`desktop-${photo.id}`}
               photo={photo}
               index={index}
               aspectClass={slot.aspectClass}
@@ -305,14 +408,51 @@ export const ChurchStoryGallerySection: React.FC = () => {
               parallaxRange={slot.parallaxRange}
               scrollYProgress={scrollYProgress}
               stageRef={stageRef}
-              isFront={frontId === photo.id}
-              onBringToFront={setFrontId}
+              getNextZ={getNextZ}
+              onSelect={openPhoto}
               reduce={reduce}
               wrapperClassName={`hidden lg:block absolute ${slot.positionClass}`}
             />
           );
         })}
       </div>
+
+      {/* Expanded image-only Lightbox */}
+      <AnimatePresence>
+        {activePhoto && (
+          <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Imagen ampliada de IEPJ"
+            tabIndex={-1}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: reduce
+                ? motionTokens.duration.instant
+                : motionTokens.duration.fast,
+            }}
+            onClick={closeLightbox}
+            className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-[#0A2540]/92 p-4 outline-none backdrop-blur-[6px] sm:p-8"
+          >
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activePhoto.id}
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                onClick={(e) => e.stopPropagation()}
+                initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={springs.snappy}
+                className="block h-auto max-h-[88vh] w-auto max-w-[92vw] cursor-default rounded-lg object-contain shadow-2xl"
+              />
+            </AnimatePresence>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

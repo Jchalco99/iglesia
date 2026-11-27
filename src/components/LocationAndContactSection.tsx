@@ -158,9 +158,9 @@ export const LocationAndContactSection: React.FC<
   return (
     <section
       id="ubicacion"
-      data-nav-surface="parchment"
+      data-nav-surface="linen"
       aria-labelledby="location-contact-heading"
-      className="bg-[#FAF7F2] py-16 sm:py-24"
+      className="bg-[#F2ECE1] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div {...getRevealProps(reduce)} className="max-w-2xl">

@@ -11,7 +11,6 @@ import { MinistriesSection } from './components/MinistriesSection';
 import { EventsSection } from './components/EventsSection';
 import { MediaBannerSection } from './components/MediaBannerSection';
 import { DiscipleshipMaterialsSection } from './components/DiscipleshipMaterialsSection';
-import { GenerositySection } from './components/GenerositySection';
 import {
   LocationAndContactSection,
   type ContactPrefill,
@@ -104,7 +103,6 @@ export default function App() {
         <main id="contenido-principal" tabIndex={-1} className="outline-none">
           <HeroSection />
           <ChurchStoryGallerySection />
-          <FirstVisitGuideSection onOpenPrivacyPolicy={handleOpenPrivacyPolicy} />
           <FourfoldGospelSection />
           <PastoralQuotesSection />
           <MinistriesSection onSelectContactPrefill={handleSelectContactPrefill} />
@@ -113,11 +111,11 @@ export default function App() {
           <DiscipleshipMaterialsSection
             onSelectContactPrefill={handleSelectContactPrefill}
           />
-          <GenerositySection />
           <LocationAndContactSection
             prefill={contactPrefill}
             onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
           />
+          <FirstVisitGuideSection onOpenPrivacyPolicy={handleOpenPrivacyPolicy} />
         </main>
 
         <Footer onOpenPrivacyPolicy={handleOpenPrivacyPolicy} />

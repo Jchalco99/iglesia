@@ -70,14 +70,6 @@ export interface DiscipleshipMaterial {
   description: string;
 }
 
-export interface BankAccount {
-  id: string;
-  bank: string;
-  currency: string;
-  accountNumber: string;
-  cci: string;
-}
-
 export type ContactReason =
   | 'Petición de oración'
   | 'Información de discipulado'
@@ -102,34 +94,33 @@ export const CHURCH_DATA = {
 
   media: {
     logoImage: '/assets/aistudio/IEPJ_8e58f5ca.png',
-    heroImage: '/src/assets/images/hero_congregation_lima_1795556191884.jpg',
+    heroImage: '/assets/images/hero-iepj-templo.webp',
     heroImageAlt:
-      'Congregación reunida en un culto dominical en la Iglesia Evangélica Pentecostal de Jesucristo en Lima',
-    sermonImage: '/src/assets/images/sermon_thumbnail_worship_1795556184279.jpg',
+      'Altar y escenario del templo de la Iglesia Evangélica Pentecostal de Jesucristo (IEPJ) en Ate - Santa Anita',
+    sermonImage: '/assets/images/predica-iepj.webp',
     sermonImageAlt:
       'Pastor enseñando con la Biblia abierta durante el culto dominical de IEPJ',
-    communityImage: '/src/assets/images/community_small_group_1795556278597.jpg',
+    communityImage: '/assets/images/comunidad-iepj.webp',
     communityImageAlt:
-      'Familias y jóvenes compartiendo un estudio bíblico en una sala en Lima',
+      'Familias y jóvenes compartiendo un estudio bíblico en Lima',
   },
 
   navLinks: [
-    { label: 'Primera visita', href: '#planifica-visita' },
     { label: 'Nuestra fe', href: '#nuestra-fe' },
     { label: 'Ministerios', href: '#ministerios' },
     { label: 'Prédicas', href: '#predicas' },
     { label: 'Contacto', href: '#contacto' },
+    { label: 'Primera visita', href: '#planifica-visita' },
   ] as NavLinkItem[],
 
   footerLinks: [
-    { label: 'Primera visita', href: '#planifica-visita' },
     { label: 'Nuestra fe', href: '#nuestra-fe' },
     { label: 'Ministerios', href: '#ministerios' },
     { label: 'Eventos', href: '#eventos' },
     { label: 'Prédicas', href: '#predicas' },
     { label: 'Discipulado', href: '#discipulado' },
-    { label: 'Diezmos y ofrendas', href: '#generosidad' },
     { label: 'Ubicación y contacto', href: '#ubicacion' },
+    { label: 'Primera visita', href: '#planifica-visita' },
   ] as NavLinkItem[],
 
   hero: {
@@ -147,75 +138,75 @@ export const CHURCH_DATA = {
     photos: [
       {
         id: 'story-photo-01',
-        src: '/src/assets/images/hero_congregation_lima_1795556191884.jpg',
-        alt: 'Congregación reunida en culto dominical de IEPJ Ate - Santa Anita',
+        src: '/assets/images/hero-iepj-templo.webp',
+        alt: 'Altar e instrumentos del templo central de IEPJ en Ate - Santa Anita',
         objectPosition: 'object-center',
       },
       {
         id: 'story-photo-02',
-        src: '/src/assets/images/sermon_thumbnail_worship_1795556184279.jpg',
-        alt: 'Enseñanza de las Escrituras durante una conferencia bíblica de la iglesia',
+        src: '/assets/images/congregacion-iepj.webp',
+        alt: 'Congregación reunida en culto dominical de IEPJ Ate - Santa Anita',
         objectPosition: 'object-center',
       },
       {
         id: 'story-photo-03',
-        src: '/src/assets/images/community_small_group_1795556278597.jpg',
+        src: '/assets/images/predica-iepj.webp',
+        alt: 'Enseñanza de las Escrituras durante una conferencia bíblica de la iglesia',
+        objectPosition: 'object-center',
+      },
+      {
+        id: 'story-photo-04',
+        src: '/assets/images/comunidad-iepj.webp',
         alt: 'Familias y hermanos compartiendo comunidad y estudio bíblico',
         objectPosition: 'object-left',
       },
       {
-        id: 'story-photo-04',
-        src: '/src/assets/images/hero_congregation_lima_1795556191884.jpg',
+        id: 'story-photo-05',
+        src: '/assets/images/congregacion-iepj.webp',
         alt: 'Adoración congregacional en la iglesia durante estos cuatro años',
         objectPosition: 'object-left',
       },
       {
-        id: 'story-photo-05',
-        src: '/src/assets/images/community_small_group_1795556278597.jpg',
-        alt: 'Reunión de discipulado y comunión fraternal entre miembros',
-        objectPosition: 'object-right',
-      },
-      {
         id: 'story-photo-06',
-        src: '/src/assets/images/sermon_thumbnail_worship_1795556184279.jpg',
-        alt: 'Jornada de doctrina y predicación de la Palabra de Dios',
+        src: '/assets/images/hero-iepj-templo.webp',
+        alt: 'Escenario de adoración y púlpito de IEPJ Ate - Santa Anita',
         objectPosition: 'object-right',
       },
       {
         id: 'story-photo-07',
-        src: '/src/assets/images/hero_congregation_lima_1795556191884.jpg',
-        alt: 'Iglesia unida en oración y ayuno buscando a Dios',
+        src: '/assets/images/comunidad-iepj.webp',
+        alt: 'Reunión de discipulado y comunión fraternal entre miembros',
         objectPosition: 'object-right',
       },
       {
         id: 'story-photo-08',
-        src: '/src/assets/images/community_small_group_1795556278597.jpg',
+        src: '/assets/images/predica-iepj.webp',
+        alt: 'Jornada de doctrina y predicación de la Palabra de Dios',
+        objectPosition: 'object-right',
+      },
+      {
+        id: 'story-photo-09',
+        src: '/assets/images/congregacion-iepj.webp',
+        alt: 'Iglesia unida en oración y ayuno buscando a Dios',
+        objectPosition: 'object-right',
+      },
+      {
+        id: 'story-photo-10',
+        src: '/assets/images/comunidad-iepj.webp',
         alt: 'Encuentro de jóvenes y familias en Ate - Santa Anita',
         objectPosition: 'object-center',
       },
       {
-        id: 'story-photo-09',
-        src: '/src/assets/images/sermon_thumbnail_worship_1795556184279.jpg',
+        id: 'story-photo-11',
+        src: '/assets/images/predica-iepj.webp',
         alt: 'Tiempo de enseñanza bíblica en conferencias de la iglesia',
         objectPosition: 'object-left',
       },
       {
-        id: 'story-photo-10',
-        src: '/src/assets/images/community_small_group_1795556278597.jpg',
-        alt: 'Actividades comunitarias y evangelismo en Lima',
-        objectPosition: 'object-top',
-      },
-      {
-        id: 'story-photo-11',
-        src: '/src/assets/images/hero_congregation_lima_1795556191884.jpg',
-        alt: 'Alabanza y gratitud congregacional en servicio especial',
-        objectPosition: 'object-bottom',
-      },
-      {
         id: 'story-photo-12',
-        src: '/src/assets/images/sermon_thumbnail_worship_1795556184279.jpg',
-        alt: 'Estudio de las Escrituras y liderazgo cristiano en la iglesia',
-        objectPosition: 'object-top',
+        src: '/assets/images/hero-iepj-templo.webp',
+        alt: 'Templo central de IEPJ preparado para el servicio a Dios',
+        objectPosition: 'object-left',
       },
     ] as StoryPhotoItem[],
   },
@@ -574,38 +565,6 @@ export const CHURCH_DATA = {
           'El propósito misionero en la Escritura y cómo compartir el evangelio con claridad y respeto en Lima.',
       },
     ] as DiscipleshipMaterial[],
-  },
-
-  generosity: {
-    title: 'Diezmos y ofrendas',
-    subtitle:
-      'Si nos visitas por primera vez, eres nuestro invitado y no hay ninguna obligación de ofrendar. Para los miembros de IEPJ, la generosidad sostiene la obra local, el cuidado pastoral y la acción social en Lima.',
-    yapePlin: {
-      label: 'Yape / Plin oficial',
-      holder: 'Iglesia Evangélica Pentecostal de Jesucristo (IEPJ)',
-      numberDisplay: '984 512 390',
-      numberRaw: '984512390',
-      qrAvailabilityNote:
-        'El código QR impreso está disponible en secretaría y en las mesas de bienvenida cada domingo.',
-    },
-    accounts: [
-      {
-        id: 'bcp-soles',
-        bank: 'BCP, Cuenta corriente soles (S/)',
-        currency: 'Soles (PEN)',
-        accountNumber: '193-2648910-0-42',
-        cci: '002-193-002648910042-15',
-      },
-      {
-        id: 'bbva-soles',
-        bank: 'BBVA, Cuenta recaudadora soles (S/)',
-        currency: 'Soles (PEN)',
-        accountNumber: '0011-0184-0100048291',
-        cci: '011-184-000100048291-64',
-      },
-    ] as BankAccount[],
-    transparencyNote:
-      'Los informes financieros anuales están disponibles en secretaría para toda la congregación. Para constancias de donación, escribe a tesoreria@iepjlima.org.',
   },
 
   location: {
