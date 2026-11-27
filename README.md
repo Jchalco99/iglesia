@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Iglesia Evangélica Pentecostal de Jesucristo (IEPJ)
 
-# Run and deploy your AI Studio app
+Sitio web informativo de la congregación IEPJ en Ate - Santa Anita, Lima (Urb. Zavaleta, Av. Los Virreyes Mz. B Lote 13, 2do piso). Reúne los horarios de cultos semanales y dominicales, una guía y formulario para primera visita, la galería fotográfica de actividades, ministerios, prédicas, guías de discipulado y canales de contacto pastoral.
 
-This contains everything you need to run your app locally.
+## Tecnologías
 
-View your app in AI Studio: https://ai.studio/apps/78c1d6ed-66e2-4389-bb98-344aba001fec
+El proyecto corre sobre React 19, TypeScript y Vite 8. Los estilos usan Tailwind CSS 4 y las transiciones están implementadas con `motion` y `lucide-react`.
 
-## Run Locally
+## Desarrollo local
 
-**Prerequisites:**  Node.js
+Requiere Node.js y npm instalados.
 
+```bash
+npm install
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+El servidor de desarrollo queda disponible en `http://localhost:3000`.
+
+Comandos disponibles en `package.json`:
+
+- `npm run lint` ejecuta la verificación de tipos con TypeScript (`tsc --noEmit`).
+- `npm run build` genera la compilación de producción en `dist/`.
+- `npm run preview` levanta una vista previa del build generado.
+- `npx tsx --test src/lib/churchUtils.test.ts` corre las pruebas unitarias de fechas, validación de formularios y enlaces de WhatsApp.
+
+## Estructura del proyecto
+
+Los textos, direcciones, horarios semanales, eventos, ministerios y la lista de fotos de la galería están centralizados en `src/data/churchData.ts`. Para actualizar fotos o cambiar datos de contacto, basta editar ese archivo.
+
+Las secciones y bloques visuales viven en `src/components/`, mientras que las utilidades de validación y hora de Lima están en `src/lib/churchUtils.ts`. El logo y las fotografías locales se guardan en `public/` y `src/assets/images/`.
