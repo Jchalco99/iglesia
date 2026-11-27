@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-canvas: #FAF7F2;
+  --color-surface-warm: #F2ECE1;
+  --color-iepj-navy: #0A2540;
+  --color-iepj-blue: #003B73;
+  --color-iepj-blue-hover: #004A8F;
+  --color-iepj-gold: #E6C619;
+  --color-iepj-gold-hover: #D4B410;
+  --color-iepj-gold-soft: #F4D35E;
+  --color-iepj-ochre: #7C5800;
+  --color-iepj-crimson: #9E1B24;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #1C1917;
+    background-color: #FAF7F2;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: #003B73;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  ::selection {
+    background-color: rgba(230, 198, 25, 0.35);
+    color: #0A2540;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display,
+  .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p,
+  dd,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  /* Base-layer pointer affordance (R-39) */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #003B73;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
